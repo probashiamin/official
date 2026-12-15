@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<title>PROBASHI AMIN — প্রবাসী নিউজ, অ্যাপ, গল্প</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:#101c33;font-size:18px;line-height:1.65;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));background:radial-gradient(720px 420px at 88% -60px,rgba(124,58,237,.16),transparent 62%),radial-gradient(640px 420px at -8% 240px,rgba(37,169,232,.18),transparent 62%),linear-gradient(180deg,#e9f0fe,#eef3ff 46%,#e8effe);background-attachment:fixed}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+button{font-family:inherit;cursor:pointer}input,textarea,select{font-family:inherit}
+.lang-bar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.lang-toggle{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid #cfdefa;border-radius:999px;box-shadow:0 8px 22px rgba(30,58,138,.14)}
+.lang-toggle button{min-height:44px;padding:8px 22px;border:0;border-radius:999px;background:transparent;color:#24406f;font-size:17px;font-weight:700}
+.lang-toggle button.active{background:linear-gradient(145deg,#1559d6,#7c3aed);color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(148deg,#123a9e,#1559d6 34%,#4f46e5 72%,#7c3aed);border-radius:32px;color:#fff;padding:34px 24px 30px;text-align:center;box-shadow:0 22px 48px rgba(49,46,160,.34)}
+.hero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;background:radial-gradient(circle,rgba(255,215,64,.42),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+.badge{display:inline-block;background:rgba(255,201,40,.16);border:1px solid rgba(255,215,64,.65);color:#ffeeb0;font-weight:600;padding:4px 16px;border-radius:999px;margin-bottom:18px}
+.avatar{width:112px;height:112px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(145deg,#7c3aed,#2563eb);border:4px solid #ffd740;box-shadow:0 0 0 6px rgba(255,215,64,.22);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700}
+.hero h1{margin:0;font-size:clamp(34px,9vw,52px);line-height:1.15}
+.handle{color:#c7dbff;font-weight:600;margin:4px 0 0}
+.tagline{color:#ffeeb0;font-weight:700;font-size:clamp(22px,5.5vw,28px);margin:12px 0 0}
+.intro{color:#eef6ff;max-width:560px;margin:8px auto 0}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 15px;font-size:16px}
+.card{background:#fff;border:1px solid #dfe9fd;border-radius:28px;padding:26px 24px;margin-top:18px;box-shadow:0 12px 32px rgba(30,58,138,.09);scroll-margin-top:18px}
+.card h2{margin:0 0 6px;font-size:27px;display:flex;align-items:center;gap:11px;position:relative;padding-bottom:12px}
+.card h2::after{content:"";position:absolute;left:53px;bottom:0;width:58px;height:4px;border-radius:999px;background:linear-gradient(90deg,#f5b301,#ffd740)}
+.hicon{width:42px;height:42px;flex:none;border-radius:15px;background:linear-gradient(145deg,#1559d6,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.card p{color:#33456b;margin:8px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;min-height:56px;padding:12px 20px;background:linear-gradient(120deg,#1559d6,#4f46e5 62%,#7c3aed);color:#fff;text-decoration:none;font-weight:700;font-size:19px;border-radius:18px;border:0;width:100%}
+.btn.green{background:linear-gradient(120deg,#16a34a,#22c55e)}
+.btn.gold{background:linear-gradient(120deg,#b45309,#f5b301);color:#1a1200}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.social{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;border:1.5px solid #dbe7fb;border-radius:18px;padding:18px 10px 15px;background:linear-gradient(180deg,#fff,#f4f8ff);text-decoration:none;color:#101c33;min-width:0}
+.social img,.sicon{width:52px;height:52px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:22px;flex:none}
+.sname{font-weight:700;font-size:18px;display:block}.shandle{font-size:12.5px;color:#6c7fa3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.item{margin-top:18px;background:linear-gradient(180deg,#fbfdff,#f0f5ff);border:1.5px solid #d8e5fb;border-radius:20px;padding:18px}
+.item-row{display:flex;gap:16px;align-items:center}
+.item-logo{width:84px;height:84px;flex:none;border-radius:22px;object-fit:cover;box-shadow:0 10px 24px rgba(30,58,138,.25)}
+.item-title{font-size:24px;font-weight:700;line-height:1.35;color:#13294f;overflow-wrap:anywhere}
+.item-sub{color:#1559d6;font-weight:600;font-size:14.5px;letter-spacing:.4px}
+.news-img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-top:12px}
+.note{margin-top:14px;background:#fff7e8;border:1px solid #f0d48a;border-radius:16px;padding:12px 16px;font-size:16.5px;color:#5f4708}
+.mail-row{display:flex;align-items:center;gap:13px;margin-top:16px;background:#f4f8ff;border:1.5px solid #d8e5fb;border-radius:18px;padding:14px 16px}
+.mail-row a{color:#0f4db8;font-weight:700;text-decoration:none;word-break:break-all}
+footer{text-align:center;color:#5a6f96;padding:26px 12px 6px}
+/* tiny discreet admin button */
+.admin-dot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:60;width:26px;height:26px;border-radius:50%;border:0;background:rgba(17,24,39,.35);color:rgba(255,255,255,.75);font-size:12px;line-height:1;padding:0;opacity:.55}
+.admin-dot:active{opacity:1}
+.overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,18,40,.78);padding:14px;overflow-y:auto}
+.overlay.open{display:block}
+.sheet{background:#fff;border-radius:24px;padding:24px 20px;max-width:560px;margin:20px auto}
+.sheet h3{margin:0 0 4px;font-size:24px}.sheet .sub{color:#5a6f96;margin:0 0 6px}
+.sheet label{display:block;font-weight:700;margin:14px 0 2px;color:#24406f}
+.sheet input,.sheet textarea{width:100%;padding:12px 14px;margin:6px 0 2px;border:1.5px solid #c9dcfa;border-radius:12px;font-size:16.5px;background:#fbfdff}
+.sheet textarea{min-height:80px;resize:vertical}
+.group-label{margin:26px 0 0;padding-top:18px;border-top:1.5px solid #e3eeff;font-size:20px;font-weight:700;color:#3f3ac8}
+.save-btn{width:100%;min-height:56px;margin-top:20px;border:0;border-radius:16px;background:linear-gradient(145deg,#ffe14d,#ffc400);font-size:19px;font-weight:700}
+.add-btn{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(120deg,#1559d6,#7c3aed);color:#fff;font-size:18px;font-weight:700}
+.close-btn{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;background:#eef3fd;color:#24406f;font-size:17.5px;font-weight:700}
+.reset-btn{width:100%;min-height:48px;margin-top:10px;border-radius:16px;background:#fff;color:#b91c1c;border:1.5px solid #f3c2c2;font-weight:600}
+.msg{display:none;margin:12px 0 0;font-weight:700}.msg.err{display:block;color:#b91c1c}.msg.ok{display:block;color:#15803d}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:#f4f8ff;border:1.5px solid #d8e5fb;border-radius:14px;padding:10px 12px}
+.admin-row .a-name{font-weight:700;display:block;overflow-wrap:anywhere}
+.admin-row .a-url{font-size:13px;color:#6c7fa3;display:block;overflow-wrap:anywhere}
+.del-btn{flex:none;min-height:44px;padding:8px 16px;border-radius:12px;background:#fff;color:#b91c1c;border:1.5px solid #f3c2c2;font-weight:700}
+.honest{margin-top:18px;background:#fff7e8;border:1px solid #f3ddae;border-radius:14px;padding:11px 14px;font-size:15.5px;color:#6b5216}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid #cfdefa;border-radius:999px;box-shadow:0 18px 42px rgba(30,58,138,.24);display:flex;padding:6px;z-index:50}
+.bottom-nav a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#33456b;font-size:14.5px;font-weight:600;border-radius:999px}
+.bottom-nav a .nic{font-size:20px;line-height:1.1}
+.bottom-nav a.active{background:linear-gradient(145deg,#1559d6,#7c3aed);color:#fff;box-shadow:inset 0 -3px 0 rgba(255,215,64,.85)}
+@media(min-width:760px){.social-grid{grid-template-columns:repeat(3,1fr)}.card{padding:32px 34px}}
+@media(max-width:380px){.item-row{flex-direction:column;align-items:flex-start}.bottom-nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="lang-bar"><div class="lang-toggle" role="group" aria-label="Language">
+<button type="button" id="langBn">বাংলা</button><button type="button" id="langEn">English</button>
+</div></div>
+
+<header class="hero" id="home">
+<div class="badge" data-i18n="badge">✨ অফিসিয়াল ওয়েবসাইট</div>
+<div class="avatar">PA</div>
+<h1>PROBASHI AMIN</h1>
+<p class="handle">probashiaminofficial</p>
+<p class="tagline" data-i18n="tagline">প্রবাসী নিউজ, অ্যাপ, গল্প</p>
+<p class="intro" data-i18n="intro">আমি প্রবাসী আমিন। প্রবাসের খবর, অ্যাপ আর গল্প এখানে পাবেন।</p>
+<div class="hero-meta"><span data-i18n="location">📍 সিলেট, বাংলাদেশ</span><span data-i18n="vlog">🎥 ভ্রমণ ও ডেইলি ভ্লগ</span></div>
+</header>
+
+<section class="card" id="links"><h2><span class="hicon">🔗</span><span data-i18n="linksH">আমার সব লিংক</span></h2>
+<p data-i18n="linksP">আমার সব অ্যাকাউন্ট এক জায়গায় — যেকোনোটায় চাপ দিলেই খুলে যাবে।</p>
+<div class="social-grid" id="socialGrid"></div></section>
+
+<section class="card" id="news"><h2><span class="hicon">📰</span><span data-i18n="newsH">প্রবাসী নিউজ</span></h2>
+<div id="newsList"></div></section>
+
+<section class="card" id="apps"><h2><span class="hicon">📱</span><span data-i18n="appsH">আমার অ্যাপ</span></h2>
+<div class="item"><div class="item-row">
+<svg class="item-logo" viewBox="0 0 100 100" role="img" aria-label="VideoSafe"><defs><linearGradient id="vsbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b0fa6"/><stop offset=".55" stop-color="#3b1d9e"/><stop offset="1" stop-color="#0b4fc0"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#vsbg)"/><path d="M50 17c7 4.6 15.5 7.4 24 8.4 1.7 15.4-.6 30.6-7.4 42.4C61.4 77.6 56 82.4 50 85c-6-2.6-11.4-7.4-16.6-17.2C26.6 56 24.3 40.8 26 25.4c8.5-1 17-3.8 24-8.4Z" fill="#fff"/><circle cx="50" cy="50" r="15.5" fill="#341a96"/><path d="M45.5 42.5v15c0 1.8 2 2.9 3.5 2l12-7.5c1.4-.9 1.4-3.1 0-4l-12-7.5c-1.5-.9-3.5.2-3.5 2Z" fill="#fff"/><circle cx="69" cy="72" r="9" fill="#341a96"/><path d="m64.8 72.2 3 3 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+<div><div class="item-title">VideoSafe</div><div class="item-sub">ONE UPLOAD • EVERYWHERE</div></div></div>
+<p data-i18n="vsText">পোস্ট করার আগে ভিডিওর কপিরাইট ঝুঁকি বুঝতে সাহায্য করে।</p>
+<div class="note" data-i18n="vsNote">সত্যি কথা: আসল লগইন ও অটো-পোস্ট এখনো তৈরি হয়নি। এখন এটি পোস্টের আগের প্রস্তুতি ও যাচাইয়ের সাহায্যকারী।</div>
+<a class="btn" href="https://videosafe-website.netlify.app/" target="_blank" rel="noopener"><span data-i18n="open">খুলুন</span> →</a></div>
+
+<div class="item"><div class="item-row">
+<img class="item-logo" src="https://federationjpf.github.io/jpf/icon-512.png" alt="JPF logo"/>
+<div><div class="item-title" data-i18n="jpfTitle">JPF — ঝামক প্রবাসী ফেডারেশন</div><div class="item-sub">JHAMOK PROBASHI FEDERATION</div></div></div>
+<p data-i18n="jpfText">ঝামক প্রবাসী ফেডারেশনের অফিসিয়াল অ্যাপ — ID Card, চুক্তিপত্র, পেমেন্ট, চ্যাট, নোটিশ সব এক অ্যাপে। প্রবাসে থেকেও আমরা এক পরিবার।</p>
+<a class="btn green" href="https://federationjpf.github.io/jpf/JPF.apk" download><span data-i18n="downloadApp">📱 অ্যাপ ডাউনলোড করুন</span></a>
+<a class="btn" href="https://federationjpf.github.io/jpf/" target="_blank" rel="noopener"><span data-i18n="openWebsite">🌐 ওয়েবসাইট খুলুন</span></a></div>
+<div id="extraApps"></div></section>
+
+<section class="card" id="game"><h2><span class="hicon">🎮</span><span data-i18n="gameH">আমার গেম</span></h2>
+<div id="gameList"></div></section>
+
+<section class="card" id="contact"><h2><span class="hicon">✉️</span><span data-i18n="contactH">যোগাযোগ</span></h2>
+<p data-i18n="contactP">কোনো প্রশ্ন বা সাহায্য লাগলে এই ইমেইলে লিখুন।</p>
+<div class="mail-row"><span>✉️</span><span><span data-i18n="mailLabel">যোগাযোগের ইমেইল</span><br/><a href="mailto:probashiaminofficial@gmail.com">probashiaminofficial@gmail.com</a></span></div></section>
+
+<footer><b>probashiaminofficial</b><br/>Abdul Amin<br/><span data-i18n="footerLoc">সিলেট, বাংলাদেশ</span><br/>© Probashi Amin</footer>
+</main>
+
+<button type="button" class="admin-dot" id="adminDot" aria-label="Admin">✎</button>
+
+<div class="overlay" id="passBox"><div class="sheet">
+<h3 data-i18n="editTitle">এডিট - শুধু তুমি</h3><p class="sub" id="passSub"></p>
+<label data-i18n="passLabel">পাসওয়ার্ড</label><input id="passInput" type="password" autocomplete="current-password"/>
+<div id="passConfirmWrap" style="display:none"><label data-i18n="passConfirm">আবার একই পাসওয়ার্ড দাও</label><input id="passConfirm" type="password" autocomplete="new-password"/></div>
+<p class="msg" id="passError"></p>
+<button class="save-btn" id="passOk"></button>
+<button class="close-btn" id="passClose" data-i18n="close">বন্ধ করো</button>
+<button class="reset-btn" id="passReset" style="display:none" data-i18n="passReset">পাসওয়ার্ড ভুলে গেছো? নতুন বসাও</button>
+<div class="honest" data-i18n="passHonest">পাসওয়ার্ড কোডে লেখা নেই — শুধু এই ডিভাইসে থাকে।</div>
+</div></div>
+
+<div class="overlay" id="editBox"><div class="sheet">
+<h3 data-i18n="editTitle">এডিট - শুধু তুমি</h3><p class="sub" data-i18n="editSub">নিউজ, অ্যাপ, লিংক, গেম যোগ করো — ছবি/লোগোসহ।</p>
+
+<div class="group-label" data-i18n="gNews">📰 নিউজ পোস্ট করো</div>
+<label data-i18n="lTitleBn">শিরোনাম (বাংলা)</label><input id="nTitleBn" type="text"/>
+<label data-i18n="lTitleEn">শিরোনাম (English)</label><input id="nTitleEn" type="text"/>
+<label data-i18n="lTextBn">লেখা (বাংলা) — অন্য ওয়েবসাইট থেকে copy করে বসাতে পারো</label><textarea id="nTextBn"></textarea>
+<label data-i18n="lTextEn">লেখা (English)</label><textarea id="nTextEn"></textarea>
+<label data-i18n="lLink">লিংক (https://)</label><input id="nLink" type="url" placeholder="https://..."/>
+<label data-i18n="lImageLink">ছবির লিংক (না দিলে নিচে ছবি বেছে নাও)</label><input id="nImage" type="url" placeholder="https://..."/>
+<label data-i18n="lImageFile">অথবা ফোন থেকে ছবি বেছে নাও</label><input id="nImageFile" type="file" accept="image/*"/>
+<button class="add-btn" id="addNewsBtn" data-i18n="addNews">নিউজ পোস্ট করো</button>
+<p class="msg" id="newsMsg"></p><div id="adminNewsList"></div>
+
+<div class="group-label" data-i18n="gApp">📱 অ্যাপ যোগ করো (ডাউনলোড লিংক)</div>
+<label data-i18n="lName">নাম (যেমন: WhatsApp, Facebook, imo)</label><input id="aName" type="text"/>
+<label data-i18n="lDescBn">বিবরণ (বাংলা)</label><textarea id="aDescBn"></textarea>
+<label data-i18n="lDescEn">বিবরণ (English)</label><textarea id="aDescEn"></textarea>
+<label data-i18n="lDownloadLink">ডাউনলোড/অ্যাপ লিংক (https://)</label><input id="aLink" type="url" placeholder="https://..."/>
+<label data-i18n="lLogoLink">লোগোর লিংক (না দিলে নিজে নিজে আসবে)</label><input id="aLogo" type="url" placeholder="https://..."/>
+<label data-i18n="lLogoFile">অথবা ফোন থেকে লোগো ছবি বেছে নাও</label><input id="aLogoFile" type="file" accept="image/*"/>
+<button class="add-btn" id="addAppBtn" data-i18n="addApp">অ্যাপ যোগ করো</button>
+<p class="msg" id="appMsg"></p><div id="adminAppList"></div>
+
+<div class="group-label" data-i18n="gSocial">🔗 সোশ্যাল লিংক যোগ করো</div>
+<label data-i18n="lNameSocial">নাম (যেমন: Threads, WhatsApp)</label><input id="sName" type="text"/>
+<label data-i18n="lLink">লিংক (https://)</label><input id="sLink" type="url" placeholder="https://..."/>
+<label data-i18n="lLogoLink">লোগোর লিংক (না দিলে নিজে নিজে আসবে)</label><input id="sLogo" type="url" placeholder="https://..."/>
+<label data-i18n="lLogoFile">অথবা ফোন থেকে লোগো ছবি বেছে নাও</label><input id="sLogoFile" type="file" accept="image/*"/>
+<button class="add-btn" id="addSocialBtn" data-i18n="addSocial">লিংক যোগ করো</button>
+<p class="msg" id="socialMsg"></p><div id="adminSocialList"></div>
+
+<div class="group-label" data-i18n="gGame">🎮 গেম যোগ করো</div>
+<label data-i18n="lName">নাম</label><input id="gName" type="text"/>
+<label data-i18n="lDescBn">বিবরণ (বাংলা)</label><textarea id="gDescBn"></textarea>
+<label data-i18n="lDescEn">বিবরণ (English)</label><textarea id="gDescEn"></textarea>
+<label data-i18n="lLink">লিংক (https://)</label><input id="gLink" type="url" placeholder="https://..."/>
+<label data-i18n="lImageLink">ছবির লিংক (না দিলে নিচে ছবি বেছে নাও)</label><input id="gImage" type="url" placeholder="https://..."/>
+<label data-i18n="lImageFile">অথবা ফোন থেকে ছবি বেছে নাও</label><input id="gImageFile" type="file" accept="image/*"/>
+<button class="add-btn" id="addGameBtn" data-i18n="addGame">গেম যোগ করো</button>
+<p class="msg" id="gameMsg"></p><div id="adminGameList"></div>
+
+<button class="close-btn" id="closeEditBtn" data-i18n="close">বন্ধ করো</button>
+<button class="reset-btn" id="resetBtn" data-i18n="reset">যোগ করা সব মুছে আগের মতো করো</button>
+<div class="honest" data-i18n="editHonest">এখন যোগ করা জিনিস এই ডিভাইসে সেভ হয়। Database (Supabase) যোগ হলে সব visitor দেখতে পাবে।</div>
+</div></div>
+
+<nav class="bottom-nav">
+<a href="#home" data-target="home" class="active"><span class="nic">🏠</span><span data-i18n="navHome">হোম</span></a>
+<a href="#links" data-target="links"><span class="nic">🔗</span><span data-i18n="navLinks">লিংক</span></a>
+<a href="#news" data-target="news"><span class="nic">📰</span><span data-i18n="navNews">নিউজ</span></a>
+<a href="#apps" data-target="apps"><span class="nic">📱</span><span data-i18n="navApps">অ্যাপ</span></a>
+<a href="#game" data-target="game"><span class="nic">🎮</span><span data-i18n="navGame">গেম</span></a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+/* ===== Database-ready structure =====
+   Tonight Abdul creates a NEW Supabase project for this site.
+   Then fill these two values and loadData/saveData will use Supabase
+   tables (news/apps/socials/games) so ALL visitors see admin posts.
+   Until then data is kept in localStorage on this device only. */
+var DB_CONFIG={supabaseUrl:"",supabaseAnonKey:""};
+var STORE_KEY="probashiAminNewV1",LANG_KEY="probashiAminNewLang",PASS_KEY="probashiAminNewPassHash";
+
+var STR={
+bn:{pageTitle:"PROBASHI AMIN — প্রবাসী নিউজ, অ্যাপ, গল্প",badge:"✨ অফিসিয়াল ওয়েবসাইট",tagline:"প্রবাসী নিউজ, অ্যাপ, গল্প",intro:"আমি প্রবাসী আমিন। প্রবাসের খবর, অ্যাপ আর গল্প এখানে পাবেন।",location:"📍 সিলেট, বাংলাদেশ",vlog:"🎥 ভ্রমণ ও ডেইলি ভ্লগ",linksH:"আমার সব লিংক",linksP:"আমার সব অ্যাকাউন্ট এক জায়গায় — যেকোনোটায় চাপ দিলেই খুলে যাবে।",newsH:"প্রবাসী নিউজ",appsH:"আমার অ্যাপ",gameH:"আমার গেম",contactH:"যোগাযোগ",contactP:"কোনো প্রশ্ন বা সাহায্য লাগলে এই ইমেইলে লিখুন।",mailLabel:"যোগাযোগের ইমেইল",footerLoc:"সিলেট, বাংলাদেশ",open:"খুলুন",download:"ডাউনলোড করুন",downloadApp:"📱 অ্যাপ ডাউনলোড করুন",openWebsite:"🌐 ওয়েবসাইট খুলুন",vsText:"পোস্ট করার আগে ভিডিওর কপিরাইট ঝুঁকি বুঝতে সাহায্য করে।",vsNote:"সত্যি কথা: আসল লগইন ও অটো-পোস্ট এখনো তৈরি হয়নি। এখন এটি পোস্টের আগের প্রস্তুতি ও যাচাইয়ের সাহায্যকারী।",jpfTitle:"JPF — ঝামক প্রবাসী ফেডারেশন",jpfText:"ঝামক প্রবাসী ফেডারেশনের অফিসিয়াল অ্যাপ — ID Card, চুক্তিপত্র, পেমেন্ট, চ্যাট, নোটিশ সব এক অ্যাপে। প্রবাসে থেকেও আমরা এক পরিবার।",navHome:"হোম",navLinks:"লিংক",navNews:"নিউজ",navApps:"অ্যাপ",navGame:"গেম",myApp:"আমার অ্যাপ",readMore:"বিস্তারিত পড়ুন",watchYt:"YouTube-এ দেখুন",
+editTitle:"এডিট - শুধু তুমি",editSub:"নিউজ, অ্যাপ, লিংক, গেম যোগ করো — ছবি/লোগোসহ।",passLabel:"পাসওয়ার্ড",passConfirm:"আবার একই পাসওয়ার্ড দাও",close:"বন্ধ করো",passReset:"পাসওয়ার্ড ভুলে গেছো? নতুন বসাও",passHonest:"পাসওয়ার্ড কোডে লেখা নেই — শুধু এই ডিভাইসে থাকে।",passSetupSub:"প্রথমবার: নিজের এডিট পাসওয়ার্ড বসাও। এটা শুধু এই ডিভাইসেই থাকবে।",passSub:"এডিট পাসওয়ার্ড দাও:",passSetupBtn:"পাসওয়ার্ড সেভ করে খুলুন",passWrong:"ভুল পাসওয়ার্ড",passShort:"কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দাও",passMismatch:"দুই পাসওয়ার্ড মিলছে না",
+gNews:"📰 নিউজ পোস্ট করো",gApp:"📱 অ্যাপ যোগ করো (ডাউনলোড লিংক)",gSocial:"🔗 সোশ্যাল লিংক যোগ করো",gGame:"🎮 গেম যোগ করো",lTitleBn:"শিরোনাম (বাংলা)",lTitleEn:"শিরোনাম (English)",lTextBn:"লেখা (বাংলা) — অন্য ওয়েবসাইট থেকে copy করে বসাতে পারো",lTextEn:"লেখা (English)",lLink:"লিংক (https://)",lImageLink:"ছবির লিংক (না দিলে নিচে ছবি বেছে নাও)",lImageFile:"অথবা ফোন থেকে ছবি বেছে নাও",lName:"নাম (যেমন: WhatsApp, Facebook, imo)",lNameSocial:"নাম (যেমন: Threads, WhatsApp)",lDescBn:"বিবরণ (বাংলা)",lDescEn:"বিবরণ (English)",lDownloadLink:"ডাউনলোড/অ্যাপ লিংক (https://)",lLogoLink:"লোগোর লিংক (না দিলে নিজে নিজে আসবে)",lLogoFile:"অথবা ফোন থেকে লোগো ছবি বেছে নাও",addNews:"নিউজ পোস্ট করো",addApp:"অ্যাপ যোগ করো",addSocial:"লিংক যোগ করো",addGame:"গেম যোগ করো",reset:"যোগ করা সব মুছে আগের মতো করো",editHonest:"এখন যোগ করা জিনিস এই ডিভাইসে সেভ হয়। Database (Supabase) যোগ হলে সব visitor দেখতে পাবে।",deleteBtn:"মুছুন",noneYet:"এখনো কিছু যোগ করা হয়নি",errNeed:"নাম/শিরোনাম আর লিংক দাও বন্ধু",errUrl:"লিংক ঠিক নয় — https:// দিয়ে শুরু হতে হবে",added:"যোগ হয়ে গেছে বন্ধু ✅",deleted:"মুছে ফেলা হয়েছে",imgTooBig:"ছবিটা বেশি বড় — ছোট ছবি বেছে নাও"},
+en:{pageTitle:"PROBASHI AMIN — Probashi News, Apps, Stories",badge:"✨ Official Website",tagline:"Probashi news, apps, stories",intro:"I am Probashi Amin. Find news, apps and stories from abroad here.",location:"📍 Sylhet, Bangladesh",vlog:"🎥 Travel & daily vlogs",linksH:"All My Links",linksP:"All my accounts in one place — tap any one to open it.",newsH:"Probashi News",appsH:"My Apps",gameH:"My Game",contactH:"Contact",contactP:"If you have any question or need help, write to this email.",mailLabel:"Contact email",footerLoc:"Sylhet, Bangladesh",open:"Open",download:"Download",downloadApp:"📱 Download App",openWebsite:"🌐 Open Website",vsText:"Helps you understand a video's copyright risk before posting.",vsNote:"Honestly: real login and auto-post are not built yet. For now it helps you prepare and check before posting.",jpfTitle:"JPF — Jhamok Probashi Federation",jpfText:"Official app of Jhamok Probashi Federation — ID Card, contract, payments, chat, notices, all in one app. Abroad, yet one family.",navHome:"Home",navLinks:"Links",navNews:"News",navApps:"Apps",navGame:"Game",myApp:"My app",readMore:"Read more",watchYt:"Watch on YouTube",
+editTitle:"Edit - only for you",editSub:"Add news, apps, links and games — with images/logos.",passLabel:"Password",passConfirm:"Enter the same password again",close:"Close",passReset:"Forgot password? Set a new one",passHonest:"The password is not in the code — it stays only on this device.",passSetupSub:"First time: set your edit password. It stays only on this device.",passSub:"Enter the edit password:",passSetupBtn:"Save password and open",passWrong:"Wrong password",passShort:"Enter at least 4 characters",passMismatch:"Passwords do not match",
+gNews:"📰 Post news",gApp:"📱 Add an app (download link)",gSocial:"🔗 Add a social link",gGame:"🎮 Add a game",lTitleBn:"Title (Bangla)",lTitleEn:"Title (English)",lTextBn:"Text (Bangla) — you can copy from any website",lTextEn:"Text (English)",lLink:"Link (https://)",lImageLink:"Image link (or choose a photo below)",lImageFile:"Or choose a photo from your phone",lName:"Name (e.g. WhatsApp, Facebook, imo)",lNameSocial:"Name (e.g. Threads, WhatsApp)",lDescBn:"Description (Bangla)",lDescEn:"Description (English)",lDownloadLink:"Download/app link (https://)",lLogoLink:"Logo link (auto if empty)",lLogoFile:"Or choose a logo photo from your phone",addNews:"Post news",addApp:"Add app",addSocial:"Add link",addGame:"Add game",reset:"Delete all added items",editHonest:"Added items are saved on this device for now. With the database (Supabase), all visitors will see them.",deleteBtn:"Delete",noneYet:"Nothing added yet",errNeed:"Enter a name/title and a link, friend",errUrl:"Link is not right — must start with https://",added:"Added, friend ✅",deleted:"Deleted",imgTooBig:"Image too big — choose a smaller one"}};
+
+var DEFAULT_SOCIALS=[
+{name:"Beacons",url:"https://beacons.ai/probashiaminofficial",handle:"probashiaminofficial",color:"#111827",letter:"B"},
+{name:"YouTube",url:"https://www.youtube.com/@probashiaminofficial",handle:"@probashiaminofficial",color:"#e62117",letter:"▶"},
+{name:"Facebook",url:"https://www.facebook.com/probashiaminofficial",handle:"probashiaminofficial",color:"#1877f2",letter:"f"},
+{name:"Instagram",url:"https://www.instagram.com/probashiaminofficial",handle:"probashiaminofficial",color:"#c13584",letter:"◎"},
+{name:"TikTok",url:"https://www.tiktok.com/@probashiaminofficial",handle:"@probashiaminofficial",color:"#111111",letter:"♪"},
+{name:"VideoSafe",url:"https://videosafe-website.netlify.app/",handle:"",color:"#3b1d9e",letter:"V",handleKey:"myApp"}];
+var DEFAULT_NEWS=[{titleBn:"প্রবাসী নিউজে স্বাগতম",titleEn:"Welcome to Probashi News",textBn:"খবর, অ্যাপ লিংক, ভিডিও লিংক — সব এক জায়গায়।",textEn:"News, app links, video links — all in one place.",link:"https://beacons.ai/probashiaminofficial",image:""}];
+var DEFAULT_GAMES=[{name:"COC - WORLD TIGER",descBn:"TH19 Attack ভিডিও দেখতে YouTube-এ যাও।",descEn:"Go to YouTube to watch TH19 Attack videos.",link:"https://www.youtube.com/@probashiaminofficial",image:"",emoji:"🚩"}];
+
+var lang="bn";try{var sl=localStorage.getItem(LANG_KEY);if(sl==="en"||sl==="bn")lang=sl;}catch(e){}
+function t(k){return (STR[lang]&&STR[lang][k])||STR.bn[k]||k;}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function validUrl(v){if(!/^https?:\/\/\S+$/i.test(v||""))return false;try{var u=new URL(v);return !!u.hostname&&u.hostname.indexOf(".")>-1;}catch(e){return false;}}
+function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return "";}}
+function favicon(url){var h=hostOf(url);return h?"https://www.google.com/s2/favicons?domain="+encodeURIComponent(h)+"&sz=128":"";}
+function pick(item,bnKey,enKey){return lang==="en"?(item[enKey]||item[bnKey]||""):(item[bnKey]||item[enKey]||"");}
+
+/* Data layer: localStorage now, Supabase later (see DB_CONFIG) */
+function loadData(){
+ var d={news:[],apps:[],socials:[],games:[]};
+ try{var raw=localStorage.getItem(STORE_KEY);if(raw){var p=JSON.parse(raw)||{};["news","apps","socials","games"].forEach(function(k){if(Array.isArray(p[k]))d[k]=p[k];});}}catch(e){}
+ return d;
+}
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(data));}catch(e){}}
+var data=loadData();
+
+function logoImg(item,cls){
+ var src=item.logo||item.image||favicon(item.link||item.url||"");
+ if(!src)return '<span class="'+cls+'" style="background:linear-gradient(145deg,#1559d6,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px">🔗</span>';
+ return '<img class="'+cls+'" src="'+esc(src)+'" alt="" onerror="this.onerror=null;this.src=\''+esc(favicon(item.link||item.url||""))+'\'"/>';
+}
+
+function render(){
+ document.documentElement.lang=lang;document.title=t("pageTitle");
+ document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
+ $("langBn").classList.toggle("active",lang==="bn");$("langEn").classList.toggle("active",lang==="en");
+ /* socials */
+ var grid=$("socialGrid");grid.innerHTML="";
+ DEFAULT_SOCIALS.concat(data.socials).forEach(function(s){
+  var a=document.createElement("a");a.className="social";a.href=s.url||s.link;a.target="_blank";a.rel="noopener";
+  var icon;
+  if(s.logo){icon='<img src="'+esc(s.logo)+'" alt="" onerror="this.onerror=null;this.src=\''+esc(favicon(s.url||s.link))+'\'"/>';}
+  else if(s.color){icon='<span class="sicon" style="background:'+esc(s.color)+'">'+esc(s.letter||"🔗")+'</span>';}
+  else{icon='<img src="'+esc(favicon(s.url||s.link))+'" alt=""/>';}
+  var handle=s.handleKey?t(s.handleKey):(s.handle||hostOf(s.url||s.link));
+  a.innerHTML=icon+'<span><span class="sname">'+esc(s.name)+'</span><span class="shandle">'+esc(handle)+'</span></span>';
+  grid.appendChild(a);
+ });
+ /* news */
+ var nl=$("newsList");nl.innerHTML="";
+ data.news.concat(DEFAULT_NEWS).forEach(function(n){
+  var div=document.createElement("div");div.className="item";
+  div.innerHTML='<div class="item-title">'+esc(pick(n,"titleBn","titleEn"))+'</div>'
+   +(n.image?'<img class="news-img" src="'+esc(n.image)+'" alt=""/>':"")
+   +'<p>'+esc(pick(n,"textBn","textEn"))+'</p>'
+   +(n.link?'<a class="btn" href="'+esc(n.link)+'" target="_blank" rel="noopener">'+esc(t("readMore"))+' →</a>':"");
+  nl.appendChild(div);
+ });
+ /* apps */
+ var ea=$("extraApps");ea.innerHTML="";
+ data.apps.forEach(function(app){
+  var div=document.createElement("div");div.className="item";
+  div.innerHTML='<div class="item-row">'+logoImg(app,"item-logo")+'<div><div class="item-title">'+esc(app.name)+'</div><div class="item-sub">'+esc(hostOf(app.link).toUpperCase())+'</div></div></div>'
+   +'<p>'+esc(pick(app,"descBn","descEn"))+'</p>'
+   +'<a class="btn green" href="'+esc(app.link)+'" target="_blank" rel="noopener">📱 '+esc(t("download"))+'</a>';
+  ea.appendChild(div);
+ });
+ /* games */
+ var gl=$("gameList");gl.innerHTML="";
+ DEFAULT_GAMES.concat(data.games).forEach(function(g){
+  var div=document.createElement("div");div.className="item";
+  var img=g.image?'<img class="item-logo" src="'+esc(g.image)+'" alt=""/>':'<span class="item-logo" style="background:linear-gradient(145deg,#f5b301,#ea580c);display:flex;align-items:center;justify-content:center;font-size:38px">'+esc(g.emoji||"🎮")+'</span>';
+  div.innerHTML='<div class="item-row">'+img+'<div class="item-title">'+esc(g.name)+'</div></div>'
+   +'<p>'+esc(pick(g,"descBn","descEn"))+'</p>'
+   +(g.link?'<a class="btn" href="'+esc(g.link)+'" target="_blank" rel="noopener">'+esc(t("open"))+' →</a>':"");
+  gl.appendChild(div);
+ });
+ renderAdminLists();
+}
+
+function adminList(id,list,labelFn,msgId){
+ var box=$(id);if(!box)return;box.innerHTML="";
+ if(!list.length){box.innerHTML='<p style="color:#6c7fa3">'+esc(t("noneYet"))+'</p>';return;}
+ list.forEach(function(item,i){
+  var row=document.createElement("div");row.className="admin-row";
+  row.innerHTML='<span><span class="a-name">'+esc(labelFn(item))+'</span><span class="a-url">'+esc(item.link||item.url||"")+'</span></span>';
+  var del=document.createElement("button");del.className="del-btn";del.textContent=t("deleteBtn");
+  del.addEventListener("click",function(){list.splice(i,1);saveData();render();showMsg(msgId,t("deleted"),true);});
+  row.appendChild(del);box.appendChild(row);
+ });
+}
+function renderAdminLists(){
+ adminList("adminNewsList",data.news,function(n){return pick(n,"titleBn","titleEn");},"newsMsg");
+ adminList("adminAppList",data.apps,function(a){return a.name;},"appMsg");
+ adminList("adminSocialList",data.socials,function(s){return s.name;},"socialMsg");
+ adminList("adminGameList",data.games,function(g){return g.name;},"gameMsg");
+}
+function showMsg(id,text,ok){var el=$(id);el.textContent=text;el.className="msg "+(ok?"ok":"err");}
+
+function readImage(fileInput,linkValue,cb,msgId){
+ var f=fileInput.files&&fileInput.files[0];
+ if(!f){cb(linkValue.trim());return;}
+ if(f.size>1500000){showMsg(msgId,t("imgTooBig"),false);cb(null);return;}
+ var r=new FileReader();
+ r.onload=function(){cb(String(r.result||""));};
+ r.onerror=function(){cb(linkValue.trim());};
+ r.readAsDataURL(f);
+}
+function clearIds(ids){ids.forEach(function(id){$(id).value="";});}
+
+$("addNewsBtn").addEventListener("click",function(){
+ var titleBn=$("nTitleBn").value.trim(),titleEn=$("nTitleEn").value.trim(),link=$("nLink").value.trim();
+ if(!titleBn&&!titleEn){showMsg("newsMsg",t("errNeed"),false);return;}
+ if(link&&!validUrl(link)){showMsg("newsMsg",t("errUrl"),false);return;}
+ readImage($("nImageFile"),$("nImage").value,function(img){
+  if(img===null)return;
+  data.news.unshift({titleBn:titleBn,titleEn:titleEn,textBn:$("nTextBn").value.trim(),textEn:$("nTextEn").value.trim(),link:link,image:img});
+  saveData();render();clearIds(["nTitleBn","nTitleEn","nTextBn","nTextEn","nLink","nImage","nImageFile"]);
+  showMsg("newsMsg",t("added"),true);
+ },"newsMsg");
+});
+$("addAppBtn").addEventListener("click",function(){
+ var name=$("aName").value.trim(),link=$("aLink").value.trim();
+ if(!name||!link){showMsg("appMsg",t("errNeed"),false);return;}
+ if(!validUrl(link)){showMsg("appMsg",t("errUrl"),false);return;}
+ readImage($("aLogoFile"),$("aLogo").value,function(img){
+  if(img===null)return;
+  data.apps.push({name:name,descBn:$("aDescBn").value.trim(),descEn:$("aDescEn").value.trim(),link:link,logo:img});
+  saveData();render();clearIds(["aName","aDescBn","aDescEn","aLink","aLogo","aLogoFile"]);
+  showMsg("appMsg",t("added"),true);
+ },"appMsg");
+});
+$("addSocialBtn").addEventListener("click",function(){
+ var name=$("sName").value.trim(),link=$("sLink").value.trim();
+ if(!name||!link){showMsg("socialMsg",t("errNeed"),false);return;}
+ if(!validUrl(link)){showMsg("socialMsg",t("errUrl"),false);return;}
+ readImage($("sLogoFile"),$("sLogo").value,function(img){
+  if(img===null)return;
+  data.socials.push({name:name,url:link,logo:img});
+  saveData();render();clearIds(["sName","sLink","sLogo","sLogoFile"]);
+  showMsg("socialMsg",t("added"),true);
+ },"socialMsg");
+});
+$("addGameBtn").addEventListener("click",function(){
+ var name=$("gName").value.trim(),link=$("gLink").value.trim();
+ if(!name){showMsg("gameMsg",t("errNeed"),false);return;}
+ if(link&&!validUrl(link)){showMsg("gameMsg",t("errUrl"),false);return;}
+ readImage($("gImageFile"),$("gImage").value,function(img){
+  if(img===null)return;
+  data.games.push({name:name,descBn:$("gDescBn").value.trim(),descEn:$("gDescEn").value.trim(),link:link,image:img});
+  saveData();render();clearIds(["gName","gDescBn","gDescEn","gLink","gImage","gImageFile"]);
+  showMsg("gameMsg",t("added"),true);
+ },"gameMsg");
+});
+$("resetBtn").addEventListener("click",function(){
+ data={news:[],apps:[],socials:[],games:[]};saveData();render();
+});
+
+/* language */
+function setLang(l){lang=l;try{localStorage.setItem(LANG_KEY,l);}catch(e){}render();}
+$("langBn").addEventListener("click",function(){setLang("bn");});
+$("langEn").addEventListener("click",function(){setLang("en");});
+
+/* password (hash only, set on device, never in code) */
+function hashPass(text){
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+   return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2);}).join("");
+  });
+ }
+ var h=5381;for(var i=0;i<text.length;i++)h=((h<<5)+h+text.charCodeAt(i))>>>0;
+ return Promise.resolve("fallback-"+h.toString(16));
+}
+function storedHash(){try{return localStorage.getItem(PASS_KEY);}catch(e){return null;}}
+function openPass(){
+ var setup=!storedHash();
+ $("passSub").textContent=setup?t("passSetupSub"):t("passSub");
+ $("passConfirmWrap").style.display=setup?"block":"none";
+ $("passReset").style.display=setup?"none":"block";
+ $("passOk").textContent=setup?t("passSetupBtn"):t("open");
+ $("passInput").value="";$("passConfirm").value="";
+ $("passError").className="msg";
+ $("passBox").classList.add("open");
+ setTimeout(function(){$("passInput").focus();},50);
+}
+function tryPassword(){
+ var v=$("passInput").value,saved=storedHash();
+ if(!saved){
+  if(v.length<4){showMsg("passError",t("passShort"),false);return;}
+  if(v!==$("passConfirm").value){showMsg("passError",t("passMismatch"),false);return;}
+  hashPass(v).then(function(h){try{localStorage.setItem(PASS_KEY,h);}catch(e){}
+   $("passBox").classList.remove("open");$("editBox").classList.add("open");renderAdminLists();});
+  return;
+ }
+ hashPass(v).then(function(h){
+  if(h===saved){$("passBox").classList.remove("open");$("editBox").classList.add("open");renderAdminLists();}
+  else{showMsg("passError",t("passWrong"),false);$("passInput").select();}
+ });
+}
+$("adminDot").addEventListener("click",openPass);
+$("passOk").addEventListener("click",tryPassword);
+$("passClose").addEventListener("click",function(){$("passBox").classList.remove("open");});
+$("passReset").addEventListener("click",function(){try{localStorage.removeItem(PASS_KEY);}catch(e){}openPass();});
+$("closeEditBtn").addEventListener("click",function(){$("editBox").classList.remove("open");});
+["passBox","editBox"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))$(id).classList.remove("open");});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("passBox").classList.remove("open");$("editBox").classList.remove("open");}});
+
+/* bottom nav */
+var navLinks=Array.prototype.slice.call(document.querySelectorAll(".bottom-nav a"));
+navLinks.forEach(function(a){a.addEventListener("click",function(){
+ navLinks.forEach(function(x){x.classList.toggle("active",x===a);});
+});});
+var ticking=false;
+window.addEventListener("scroll",function(){
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(function(){ticking=false;
+  var probe=140,current="home";
+  ["home","links","news","apps","game"].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el&&el.getBoundingClientRect().top<=probe)current=id;
+  });
+  navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("data-target")===current);});
+ });
+},{passive:true});
+
+render();
+})();
+</script>
+</body>
+</html>
