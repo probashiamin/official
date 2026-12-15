@@ -131,13 +131,12 @@ footer{text-align:center;color:#5a6f96;padding:26px 12px 6px}
 
 <div class="overlay" id="passBox"><div class="sheet">
 <h3 data-i18n="editTitle">এডিট - শুধু তুমি</h3><p class="sub" id="passSub"></p>
+<label data-i18n="emailLabel">ইমেইল</label><input id="emailInput" type="email" autocomplete="username" placeholder="you@example.com"/>
 <label data-i18n="passLabel">পাসওয়ার্ড</label><input id="passInput" type="password" autocomplete="current-password"/>
-<div id="passConfirmWrap" style="display:none"><label data-i18n="passConfirm">আবার একই পাসওয়ার্ড দাও</label><input id="passConfirm" type="password" autocomplete="new-password"/></div>
 <p class="msg" id="passError"></p>
 <button class="save-btn" id="passOk"></button>
 <button class="close-btn" id="passClose" data-i18n="close">বন্ধ করো</button>
-<button class="reset-btn" id="passReset" style="display:none" data-i18n="passReset">পাসওয়ার্ড ভুলে গেছো? নতুন বসাও</button>
-<div class="honest" data-i18n="passHonest">পাসওয়ার্ড কোডে লেখা নেই — শুধু এই ডিভাইসে থাকে।</div>
+<div class="honest" data-i18n="passHonest">শুধু Admin-এর জন্য। Login করলেই এডিট করা যাবে, post সব visitor দেখবে।</div>
 </div></div>
 
 <div class="overlay" id="editBox"><div class="sheet">
@@ -182,9 +181,11 @@ footer{text-align:center;color:#5a6f96;padding:26px 12px 6px}
 <button class="add-btn" id="addGameBtn" data-i18n="addGame">গেম যোগ করো</button>
 <p class="msg" id="gameMsg"></p><div id="adminGameList"></div>
 
+<p class="msg" id="editMsg"></p>
 <button class="close-btn" id="closeEditBtn" data-i18n="close">বন্ধ করো</button>
+<button class="reset-btn" id="logoutBtn" data-i18n="logout">লগআউট</button>
 <button class="reset-btn" id="resetBtn" data-i18n="reset">যোগ করা সব মুছে আগের মতো করো</button>
-<div class="honest" data-i18n="editHonest">এখন যোগ করা জিনিস এই ডিভাইসে সেভ হয়। Database (Supabase) যোগ হলে সব visitor দেখতে পাবে।</div>
+<div class="honest" data-i18n="editHonest">যোগ করা জিনিস database-এ সেভ হয় — সব visitor দেখতে পাবে।</div>
 </div></div>
 
 <nav class="bottom-nav">
@@ -195,24 +196,26 @@ footer{text-align:center;color:#5a6f96;padding:26px 12px 6px}
 <a href="#game" data-target="game"><span class="nic">🎮</span><span data-i18n="navGame">গেম</span></a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 "use strict";
-/* ===== Database-ready structure =====
-   Tonight Abdul creates a NEW Supabase project for this site.
-   Then fill these two values and loadData/saveData will use Supabase
-   tables (news/apps/socials/games) so ALL visitors see admin posts.
-   Until then data is kept in localStorage on this device only. */
-var DB_CONFIG={supabaseUrl:"",supabaseAnonKey:""};
-var STORE_KEY="probashiAminNewV1",LANG_KEY="probashiAminNewLang",PASS_KEY="probashiAminNewPassHash";
+/* ===== Supabase database (Probashi Amin personal website) =====
+   Table public.site_data, row id=1, content jsonb {news,apps,socials,games}.
+   Public can read; only a logged-in admin can update (RLS).
+   Publishable key is safe in the website; secret key never goes here. */
+var DB_CONFIG={supabaseUrl:"https://kqbitjbuiibymmtatpxf.supabase.co",supabaseAnonKey:"sb_publishable_k-PQe0AXmQrU5bSvKqOmqA_Qw8_buwy"};
+var sb=null;
+try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(DB_CONFIG.supabaseUrl,DB_CONFIG.supabaseAnonKey);}catch(e){sb=null;}
+var STORE_KEY="probashiAminNewV1",LANG_KEY="probashiAminNewLang";
 
 var STR={
 bn:{pageTitle:"PROBASHI AMIN — প্রবাসী নিউজ, অ্যাপ, গল্প",badge:"✨ অফিসিয়াল ওয়েবসাইট",tagline:"প্রবাসী নিউজ, অ্যাপ, গল্প",intro:"আমি প্রবাসী আমিন। প্রবাসের খবর, অ্যাপ আর গল্প এখানে পাবেন।",location:"📍 সিলেট, বাংলাদেশ",vlog:"🎥 ভ্রমণ ও ডেইলি ভ্লগ",linksH:"আমার সব লিংক",linksP:"আমার সব অ্যাকাউন্ট এক জায়গায় — যেকোনোটায় চাপ দিলেই খুলে যাবে।",newsH:"প্রবাসী নিউজ",appsH:"আমার অ্যাপ",gameH:"আমার গেম",contactH:"যোগাযোগ",contactP:"কোনো প্রশ্ন বা সাহায্য লাগলে এই ইমেইলে লিখুন।",mailLabel:"যোগাযোগের ইমেইল",footerLoc:"সিলেট, বাংলাদেশ",open:"খুলুন",download:"ডাউনলোড করুন",downloadApp:"📱 অ্যাপ ডাউনলোড করুন",openWebsite:"🌐 ওয়েবসাইট খুলুন",vsText:"পোস্ট করার আগে ভিডিওর কপিরাইট ঝুঁকি বুঝতে সাহায্য করে।",vsNote:"সত্যি কথা: আসল লগইন ও অটো-পোস্ট এখনো তৈরি হয়নি। এখন এটি পোস্টের আগের প্রস্তুতি ও যাচাইয়ের সাহায্যকারী।",jpfTitle:"JPF — ঝামক প্রবাসী ফেডারেশন",jpfText:"ঝামক প্রবাসী ফেডারেশনের অফিসিয়াল অ্যাপ — ID Card, চুক্তিপত্র, পেমেন্ট, চ্যাট, নোটিশ সব এক অ্যাপে। প্রবাসে থেকেও আমরা এক পরিবার।",navHome:"হোম",navLinks:"লিংক",navNews:"নিউজ",navApps:"অ্যাপ",navGame:"গেম",myApp:"আমার অ্যাপ",readMore:"বিস্তারিত পড়ুন",watchYt:"YouTube-এ দেখুন",
-editTitle:"এডিট - শুধু তুমি",editSub:"নিউজ, অ্যাপ, লিংক, গেম যোগ করো — ছবি/লোগোসহ।",passLabel:"পাসওয়ার্ড",passConfirm:"আবার একই পাসওয়ার্ড দাও",close:"বন্ধ করো",passReset:"পাসওয়ার্ড ভুলে গেছো? নতুন বসাও",passHonest:"পাসওয়ার্ড কোডে লেখা নেই — শুধু এই ডিভাইসে থাকে।",passSetupSub:"প্রথমবার: নিজের এডিট পাসওয়ার্ড বসাও। এটা শুধু এই ডিভাইসেই থাকবে।",passSub:"এডিট পাসওয়ার্ড দাও:",passSetupBtn:"পাসওয়ার্ড সেভ করে খুলুন",passWrong:"ভুল পাসওয়ার্ড",passShort:"কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দাও",passMismatch:"দুই পাসওয়ার্ড মিলছে না",
-gNews:"📰 নিউজ পোস্ট করো",gApp:"📱 অ্যাপ যোগ করো (ডাউনলোড লিংক)",gSocial:"🔗 সোশ্যাল লিংক যোগ করো",gGame:"🎮 গেম যোগ করো",lTitleBn:"শিরোনাম (বাংলা)",lTitleEn:"শিরোনাম (English)",lTextBn:"লেখা (বাংলা) — অন্য ওয়েবসাইট থেকে copy করে বসাতে পারো",lTextEn:"লেখা (English)",lLink:"লিংক (https://)",lImageLink:"ছবির লিংক (না দিলে নিচে ছবি বেছে নাও)",lImageFile:"অথবা ফোন থেকে ছবি বেছে নাও",lName:"নাম (যেমন: WhatsApp, Facebook, imo)",lNameSocial:"নাম (যেমন: Threads, WhatsApp)",lDescBn:"বিবরণ (বাংলা)",lDescEn:"বিবরণ (English)",lDownloadLink:"ডাউনলোড/অ্যাপ লিংক (https://)",lLogoLink:"লোগোর লিংক (না দিলে নিজে নিজে আসবে)",lLogoFile:"অথবা ফোন থেকে লোগো ছবি বেছে নাও",addNews:"নিউজ পোস্ট করো",addApp:"অ্যাপ যোগ করো",addSocial:"লিংক যোগ করো",addGame:"গেম যোগ করো",reset:"যোগ করা সব মুছে আগের মতো করো",editHonest:"এখন যোগ করা জিনিস এই ডিভাইসে সেভ হয়। Database (Supabase) যোগ হলে সব visitor দেখতে পাবে।",deleteBtn:"মুছুন",noneYet:"এখনো কিছু যোগ করা হয়নি",errNeed:"নাম/শিরোনাম আর লিংক দাও বন্ধু",errUrl:"লিংক ঠিক নয় — https:// দিয়ে শুরু হতে হবে",added:"যোগ হয়ে গেছে বন্ধু ✅",deleted:"মুছে ফেলা হয়েছে",imgTooBig:"ছবিটা বেশি বড় — ছোট ছবি বেছে নাও"},
+editTitle:"এডিট - শুধু তুমি",editSub:"নিউজ, অ্যাপ, লিংক, গেম যোগ করো — ছবি/লোগোসহ।",passLabel:"পাসওয়ার্ড",passConfirm:"আবার একই পাসওয়ার্ড দাও",close:"বন্ধ করো",passReset:"পাসওয়ার্ড ভুলে গেছো? নতুন বসাও",passHonest:"শুধু Admin-এর জন্য। Login করলেই এডিট করা যাবে, post সব visitor দেখবে।",emailLabel:"ইমেইল",loginSub:"Admin ইমেইল ও পাসওয়ার্ড দিয়ে login করো:",loginBtn:"Login করে এডিট খুলুন",loginWrong:"ইমেইল বা পাসওয়ার্ড ঠিক নয় বন্ধু",logout:"লগআউট",savedDb:"সেভ হয়ে গেছে বন্ধু ✅ সবাই দেখতে পাবে",saveFail:"Database-এ সেভ হয়নি — internet check করে আবার চেষ্টা করো",loginFirst:"আগে Admin login করো বন্ধু",passSetupSub:"প্রথমবার: নিজের এডিট পাসওয়ার্ড বসাও। এটা শুধু এই ডিভাইসেই থাকবে।",passSub:"এডিট পাসওয়ার্ড দাও:",passSetupBtn:"পাসওয়ার্ড সেভ করে খুলুন",passWrong:"ভুল পাসওয়ার্ড",passShort:"কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দাও",passMismatch:"দুই পাসওয়ার্ড মিলছে না",
+gNews:"📰 নিউজ পোস্ট করো",gApp:"📱 অ্যাপ যোগ করো (ডাউনলোড লিংক)",gSocial:"🔗 সোশ্যাল লিংক যোগ করো",gGame:"🎮 গেম যোগ করো",lTitleBn:"শিরোনাম (বাংলা)",lTitleEn:"শিরোনাম (English)",lTextBn:"লেখা (বাংলা) — অন্য ওয়েবসাইট থেকে copy করে বসাতে পারো",lTextEn:"লেখা (English)",lLink:"লিংক (https://)",lImageLink:"ছবির লিংক (না দিলে নিচে ছবি বেছে নাও)",lImageFile:"অথবা ফোন থেকে ছবি বেছে নাও",lName:"নাম (যেমন: WhatsApp, Facebook, imo)",lNameSocial:"নাম (যেমন: Threads, WhatsApp)",lDescBn:"বিবরণ (বাংলা)",lDescEn:"বিবরণ (English)",lDownloadLink:"ডাউনলোড/অ্যাপ লিংক (https://)",lLogoLink:"লোগোর লিংক (না দিলে নিজে নিজে আসবে)",lLogoFile:"অথবা ফোন থেকে লোগো ছবি বেছে নাও",addNews:"নিউজ পোস্ট করো",addApp:"অ্যাপ যোগ করো",addSocial:"লিংক যোগ করো",addGame:"গেম যোগ করো",reset:"যোগ করা সব মুছে আগের মতো করো",editHonest:"যোগ করা জিনিস database-এ সেভ হয় — সব visitor দেখতে পাবে।",deleteBtn:"মুছুন",noneYet:"এখনো কিছু যোগ করা হয়নি",errNeed:"নাম/শিরোনাম আর লিংক দাও বন্ধু",errUrl:"লিংক ঠিক নয় — https:// দিয়ে শুরু হতে হবে",added:"যোগ হয়ে গেছে বন্ধু ✅",deleted:"মুছে ফেলা হয়েছে",imgTooBig:"ছবিটা বেশি বড় — ছোট ছবি বেছে নাও"},
 en:{pageTitle:"PROBASHI AMIN — Probashi News, Apps, Stories",badge:"✨ Official Website",tagline:"Probashi news, apps, stories",intro:"I am Probashi Amin. Find news, apps and stories from abroad here.",location:"📍 Sylhet, Bangladesh",vlog:"🎥 Travel & daily vlogs",linksH:"All My Links",linksP:"All my accounts in one place — tap any one to open it.",newsH:"Probashi News",appsH:"My Apps",gameH:"My Game",contactH:"Contact",contactP:"If you have any question or need help, write to this email.",mailLabel:"Contact email",footerLoc:"Sylhet, Bangladesh",open:"Open",download:"Download",downloadApp:"📱 Download App",openWebsite:"🌐 Open Website",vsText:"Helps you understand a video's copyright risk before posting.",vsNote:"Honestly: real login and auto-post are not built yet. For now it helps you prepare and check before posting.",jpfTitle:"JPF — Jhamok Probashi Federation",jpfText:"Official app of Jhamok Probashi Federation — ID Card, contract, payments, chat, notices, all in one app. Abroad, yet one family.",navHome:"Home",navLinks:"Links",navNews:"News",navApps:"Apps",navGame:"Game",myApp:"My app",readMore:"Read more",watchYt:"Watch on YouTube",
-editTitle:"Edit - only for you",editSub:"Add news, apps, links and games — with images/logos.",passLabel:"Password",passConfirm:"Enter the same password again",close:"Close",passReset:"Forgot password? Set a new one",passHonest:"The password is not in the code — it stays only on this device.",passSetupSub:"First time: set your edit password. It stays only on this device.",passSub:"Enter the edit password:",passSetupBtn:"Save password and open",passWrong:"Wrong password",passShort:"Enter at least 4 characters",passMismatch:"Passwords do not match",
-gNews:"📰 Post news",gApp:"📱 Add an app (download link)",gSocial:"🔗 Add a social link",gGame:"🎮 Add a game",lTitleBn:"Title (Bangla)",lTitleEn:"Title (English)",lTextBn:"Text (Bangla) — you can copy from any website",lTextEn:"Text (English)",lLink:"Link (https://)",lImageLink:"Image link (or choose a photo below)",lImageFile:"Or choose a photo from your phone",lName:"Name (e.g. WhatsApp, Facebook, imo)",lNameSocial:"Name (e.g. Threads, WhatsApp)",lDescBn:"Description (Bangla)",lDescEn:"Description (English)",lDownloadLink:"Download/app link (https://)",lLogoLink:"Logo link (auto if empty)",lLogoFile:"Or choose a logo photo from your phone",addNews:"Post news",addApp:"Add app",addSocial:"Add link",addGame:"Add game",reset:"Delete all added items",editHonest:"Added items are saved on this device for now. With the database (Supabase), all visitors will see them.",deleteBtn:"Delete",noneYet:"Nothing added yet",errNeed:"Enter a name/title and a link, friend",errUrl:"Link is not right — must start with https://",added:"Added, friend ✅",deleted:"Deleted",imgTooBig:"Image too big — choose a smaller one"}};
+editTitle:"Edit - only for you",editSub:"Add news, apps, links and games — with images/logos.",passLabel:"Password",passConfirm:"Enter the same password again",close:"Close",passReset:"Forgot password? Set a new one",passHonest:"Admin only. Log in to edit — all visitors will see your posts.",emailLabel:"Email",loginSub:"Log in with your admin email and password:",loginBtn:"Log in and open edit",loginWrong:"Email or password is not right, friend",logout:"Log out",savedDb:"Saved, friend ✅ Everyone can see it now",saveFail:"Could not save to database — check internet and try again",loginFirst:"Log in as admin first, friend",passSetupSub:"First time: set your edit password. It stays only on this device.",passSub:"Enter the edit password:",passSetupBtn:"Save password and open",passWrong:"Wrong password",passShort:"Enter at least 4 characters",passMismatch:"Passwords do not match",
+gNews:"📰 Post news",gApp:"📱 Add an app (download link)",gSocial:"🔗 Add a social link",gGame:"🎮 Add a game",lTitleBn:"Title (Bangla)",lTitleEn:"Title (English)",lTextBn:"Text (Bangla) — you can copy from any website",lTextEn:"Text (English)",lLink:"Link (https://)",lImageLink:"Image link (or choose a photo below)",lImageFile:"Or choose a photo from your phone",lName:"Name (e.g. WhatsApp, Facebook, imo)",lNameSocial:"Name (e.g. Threads, WhatsApp)",lDescBn:"Description (Bangla)",lDescEn:"Description (English)",lDownloadLink:"Download/app link (https://)",lLogoLink:"Logo link (auto if empty)",lLogoFile:"Or choose a logo photo from your phone",addNews:"Post news",addApp:"Add app",addSocial:"Add link",addGame:"Add game",reset:"Delete all added items",editHonest:"Added items are saved in the database — all visitors can see them.",deleteBtn:"Delete",noneYet:"Nothing added yet",errNeed:"Enter a name/title and a link, friend",errUrl:"Link is not right — must start with https://",added:"Added, friend ✅",deleted:"Deleted",imgTooBig:"Image too big — choose a smaller one"}};
 
 var DEFAULT_SOCIALS=[
 {name:"Beacons",url:"https://beacons.ai/probashiaminofficial",handle:"probashiaminofficial",color:"#111827",letter:"B"},
@@ -233,14 +236,38 @@ function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catc
 function favicon(url){var h=hostOf(url);return h?"https://www.google.com/s2/favicons?domain="+encodeURIComponent(h)+"&sz=128":"";}
 function pick(item,bnKey,enKey){return lang==="en"?(item[enKey]||item[bnKey]||""):(item[bnKey]||item[enKey]||"");}
 
-/* Data layer: localStorage now, Supabase later (see DB_CONFIG) */
-function loadData(){
+/* Data layer: Supabase site_data (public read), localStorage fallback/cache */
+function cleanData(p){
  var d={news:[],apps:[],socials:[],games:[]};
- try{var raw=localStorage.getItem(STORE_KEY);if(raw){var p=JSON.parse(raw)||{};["news","apps","socials","games"].forEach(function(k){if(Array.isArray(p[k]))d[k]=p[k];});}}catch(e){}
+ if(p&&typeof p==="object")["news","apps","socials","games"].forEach(function(k){if(Array.isArray(p[k]))d[k]=p[k];});
  return d;
 }
-function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(data));}catch(e){}}
+function loadData(){
+ try{var raw=localStorage.getItem(STORE_KEY);if(raw)return cleanData(JSON.parse(raw));}catch(e){}
+ return cleanData(null);
+}
+function cacheData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(data));}catch(e){}}
 var data=loadData();
+function fetchRemote(){
+ if(!sb)return Promise.resolve(false);
+ return sb.from("site_data").select("content").eq("id",1).single().then(function(res){
+  if(res.error||!res.data)return false;
+  data=cleanData(res.data.content);cacheData();render();return true;
+ }).catch(function(){return false;});
+}
+function saveData(msgId){
+ cacheData();
+ if(!sb){if(msgId)showMsg(msgId,t("saveFail"),false);return Promise.resolve(false);}
+ return sb.auth.getSession().then(function(sres){
+  var session=sres&&sres.data&&sres.data.session;
+  if(!session){if(msgId)showMsg(msgId,t("loginFirst"),false);return false;}
+  return sb.from("site_data").update({content:data,updated_at:new Date().toISOString()}).eq("id",1).then(function(res){
+   if(res.error){if(msgId)showMsg(msgId,t("saveFail"),false);return false;}
+   if(msgId)showMsg(msgId,t("savedDb"),true);
+   return true;
+  });
+ }).catch(function(){if(msgId)showMsg(msgId,t("saveFail"),false);return false;});
+}
 
 function logoImg(item,cls){
  var src=item.logo||item.image||favicon(item.link||item.url||"");
@@ -303,7 +330,7 @@ function adminList(id,list,labelFn,msgId){
   var row=document.createElement("div");row.className="admin-row";
   row.innerHTML='<span><span class="a-name">'+esc(labelFn(item))+'</span><span class="a-url">'+esc(item.link||item.url||"")+'</span></span>';
   var del=document.createElement("button");del.className="del-btn";del.textContent=t("deleteBtn");
-  del.addEventListener("click",function(){list.splice(i,1);saveData();render();showMsg(msgId,t("deleted"),true);});
+  del.addEventListener("click",function(){list.splice(i,1);render();saveData(msgId);});
   row.appendChild(del);box.appendChild(row);
  });
 }
@@ -333,8 +360,8 @@ $("addNewsBtn").addEventListener("click",function(){
  readImage($("nImageFile"),$("nImage").value,function(img){
   if(img===null)return;
   data.news.unshift({titleBn:titleBn,titleEn:titleEn,textBn:$("nTextBn").value.trim(),textEn:$("nTextEn").value.trim(),link:link,image:img});
-  saveData();render();clearIds(["nTitleBn","nTitleEn","nTextBn","nTextEn","nLink","nImage","nImageFile"]);
-  showMsg("newsMsg",t("added"),true);
+  render();clearIds(["nTitleBn","nTitleEn","nTextBn","nTextEn","nLink","nImage","nImageFile"]);
+  saveData("newsMsg");
  },"newsMsg");
 });
 $("addAppBtn").addEventListener("click",function(){
@@ -344,8 +371,8 @@ $("addAppBtn").addEventListener("click",function(){
  readImage($("aLogoFile"),$("aLogo").value,function(img){
   if(img===null)return;
   data.apps.push({name:name,descBn:$("aDescBn").value.trim(),descEn:$("aDescEn").value.trim(),link:link,logo:img});
-  saveData();render();clearIds(["aName","aDescBn","aDescEn","aLink","aLogo","aLogoFile"]);
-  showMsg("appMsg",t("added"),true);
+  render();clearIds(["aName","aDescBn","aDescEn","aLink","aLogo","aLogoFile"]);
+  saveData("appMsg");
  },"appMsg");
 });
 $("addSocialBtn").addEventListener("click",function(){
@@ -355,8 +382,8 @@ $("addSocialBtn").addEventListener("click",function(){
  readImage($("sLogoFile"),$("sLogo").value,function(img){
   if(img===null)return;
   data.socials.push({name:name,url:link,logo:img});
-  saveData();render();clearIds(["sName","sLink","sLogo","sLogoFile"]);
-  showMsg("socialMsg",t("added"),true);
+  render();clearIds(["sName","sLink","sLogo","sLogoFile"]);
+  saveData("socialMsg");
  },"socialMsg");
 });
 $("addGameBtn").addEventListener("click",function(){
@@ -366,12 +393,12 @@ $("addGameBtn").addEventListener("click",function(){
  readImage($("gImageFile"),$("gImage").value,function(img){
   if(img===null)return;
   data.games.push({name:name,descBn:$("gDescBn").value.trim(),descEn:$("gDescEn").value.trim(),link:link,image:img});
-  saveData();render();clearIds(["gName","gDescBn","gDescEn","gLink","gImage","gImageFile"]);
-  showMsg("gameMsg",t("added"),true);
+  render();clearIds(["gName","gDescBn","gDescEn","gLink","gImage","gImageFile"]);
+  saveData("gameMsg");
  },"gameMsg");
 });
 $("resetBtn").addEventListener("click",function(){
- data={news:[],apps:[],socials:[],games:[]};saveData();render();
+ data={news:[],apps:[],socials:[],games:[]};render();saveData("editMsg");
 });
 
 /* language */
@@ -379,46 +406,43 @@ function setLang(l){lang=l;try{localStorage.setItem(LANG_KEY,l);}catch(e){}rende
 $("langBn").addEventListener("click",function(){setLang("bn");});
 $("langEn").addEventListener("click",function(){setLang("en");});
 
-/* password (hash only, set on device, never in code) */
-function hashPass(text){
- if(window.crypto&&crypto.subtle&&window.TextEncoder){
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
-   return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2);}).join("");
-  });
- }
- var h=5381;for(var i=0;i<text.length;i++)h=((h<<5)+h+text.charCodeAt(i))>>>0;
- return Promise.resolve("fallback-"+h.toString(16));
-}
-function storedHash(){try{return localStorage.getItem(PASS_KEY);}catch(e){return null;}}
+/* Admin login: Supabase Auth email + password (tiny \u270e button) */
+function openEdit(){$("passBox").classList.remove("open");$("editBox").classList.add("open");renderAdminLists();}
 function openPass(){
- var setup=!storedHash();
- $("passSub").textContent=setup?t("passSetupSub"):t("passSub");
- $("passConfirmWrap").style.display=setup?"block":"none";
- $("passReset").style.display=setup?"none":"block";
- $("passOk").textContent=setup?t("passSetupBtn"):t("open");
- $("passInput").value="";$("passConfirm").value="";
- $("passError").className="msg";
+ $("passSub").textContent=t("loginSub");
+ $("passOk").textContent=t("loginBtn");
+ $("passInput").value="";
+ $("passError").textContent="";$("passError").className="msg";
  $("passBox").classList.add("open");
- setTimeout(function(){$("passInput").focus();},50);
+ setTimeout(function(){($("emailInput").value?$("passInput"):$("emailInput")).focus();},50);
 }
-function tryPassword(){
- var v=$("passInput").value,saved=storedHash();
- if(!saved){
-  if(v.length<4){showMsg("passError",t("passShort"),false);return;}
-  if(v!==$("passConfirm").value){showMsg("passError",t("passMismatch"),false);return;}
-  hashPass(v).then(function(h){try{localStorage.setItem(PASS_KEY,h);}catch(e){}
-   $("passBox").classList.remove("open");$("editBox").classList.add("open");renderAdminLists();});
-  return;
- }
- hashPass(v).then(function(h){
-  if(h===saved){$("passBox").classList.remove("open");$("editBox").classList.add("open");renderAdminLists();}
-  else{showMsg("passError",t("passWrong"),false);$("passInput").select();}
- });
+function openAdmin(){
+ if(!sb){openPass();showMsg("passError",t("saveFail"),false);return;}
+ sb.auth.getSession().then(function(res){
+  if(res&&res.data&&res.data.session){fetchRemote().then(openEdit);}
+  else openPass();
+ }).catch(openPass);
 }
-$("adminDot").addEventListener("click",openPass);
-$("passOk").addEventListener("click",tryPassword);
+function tryLogin(){
+ var email=$("emailInput").value.trim(),pass=$("passInput").value;
+ if(!email||!pass){showMsg("passError",t("loginWrong"),false);return;}
+ if(!sb){showMsg("passError",t("saveFail"),false);return;}
+ $("passOk").disabled=true;
+ sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
+  $("passOk").disabled=false;
+  if(res.error){showMsg("passError",t("loginWrong"),false);$("passInput").select();return;}
+  $("passInput").value="";
+  fetchRemote().then(openEdit);
+ }).catch(function(){$("passOk").disabled=false;showMsg("passError",t("saveFail"),false);});
+}
+$("adminDot").addEventListener("click",openAdmin);
+$("passOk").addEventListener("click",tryLogin);
+["emailInput","passInput"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});});
 $("passClose").addEventListener("click",function(){$("passBox").classList.remove("open");});
-$("passReset").addEventListener("click",function(){try{localStorage.removeItem(PASS_KEY);}catch(e){}openPass();});
+$("logoutBtn").addEventListener("click",function(){
+ function done(){$("editBox").classList.remove("open");}
+ if(sb)sb.auth.signOut().then(done).catch(done);else done();
+});
 $("closeEditBtn").addEventListener("click",function(){$("editBox").classList.remove("open");});
 ["passBox","editBox"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===$(id))$(id).classList.remove("open");});});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("passBox").classList.remove("open");$("editBox").classList.remove("open");}});
@@ -442,6 +466,7 @@ window.addEventListener("scroll",function(){
 },{passive:true});
 
 render();
+fetchRemote();
 })();
 </script>
 </body>
